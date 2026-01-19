@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hack Tv 3.0</title>
+
+  <!-- Plyr -->
+  <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- HEADER estilo YouTube -->
+  <header class="youtube-header">
+    <div class="header-left">
+      <button class="menu-toggle" id="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <i class="fab fa-youtube"></i>
+        </div>
+        <div class="logo-text">Hack TV</div>
+      </a>
+    </div>
+    
+    <div class="header-center">
+      <div class="search-container">
+        <input type="text" class="search-input" id="search-input" placeholder="Buscar canales...">
+        <button class="search-button" id="search-button">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+    
+    <div class="header-right">
+      <div class="user-avatar">H</div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR estilo YouTube -->
+  <nav class="youtube-sidebar" id="sidebar">
+    <a href="#" class="sidebar-item active" data-category="all">
+      <i class="fas fa-home"></i>
+      <span>Inicio</span>
+    </a>
+    <a href="#" class="sidebar-item">
+      <i class="fas fa-fire"></i>
+      <span>Tendencias</span>
+    </a>
+    <a href="#" class="sidebar-item">
+      <i class="fas fa-film"></i>
+      <span>Cine</span>
+    </a>
+    
+    <div class="sidebar-divider"></div>
+    
+    <div class="sidebar-section-title">Categorías</div>
+    <a href="#" class="sidebar-item" data-category="Locales">
+      <i class="fas fa-tv"></i>
+      <span>Locales</span>
+    </a>
+    <a href="#" class="sidebar-item" data-category="infantil">
+      <i class="fas fa-child"></i>
+      <span>Infantil</span>
+    </a>
+    <a href="#" class="sidebar-item" data-category="Cinema">
+      <i class="fas fa-film"></i>
+      <span>Cinema</span>
+    </a>
+    <a href="#" class="sidebar-item" data-category="Cultura-Documental">
+      <i class="fas fa-book"></i>
+      <span>Documentales</span>
+    </a>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-content">
+    <!-- REPRODUCTOR -->
+    <div class="player-container">
+      <div id="video-wrapper">
+        <video id="player" class="plyr__video" playsinline controls></video>
+      </div>
+      <div class="video-info">
+        <h1 class="video-title" id="now-playing">Selecciona un canal para comenzar</h1>
+        <div class="video-meta">
+          <div class="video-stats">
+            <span id="channel-desc">Haz clic en cualquier canal de la lista para reproducir</span>
+          </div>
+          <div class="video-actions">
+            <button class="action-button like" id="like-button">
+              <i class="fas fa-thumbs-up"></i>
+              <span>Me gusta</span>
+            </button>
+            <button class="action-button" id="share-button">
+              <i class="fas fa-share"></i>
+              <span>Compartir</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILTROS RÁPIDOS -->
+    <div class="category-filters" id="category-filters">
+      <button class="category-filter active" data-category="all">Todos</button>
+      <button class="category-filter" data-category="Argentina">Argentina</button>
+      <button class="category-filter" data-category="Bolivia">Bolivia</button>
+      <button class="category-filter" data-category="Canada">Canada</button>
+      <button class="category-filter" data-category="Chile">Chile</button>
+      <button class="category-filter" data-category="Colombia">Colombia</button>
+      <button class="category-filter" data-category="Costa Rica">Costa Rica</button>
+      <button class="category-filter" data-category="Cuba">Cuba</button>
+      <button class="category-filter" data-category="Ecuador">Ecuador</button>
+      <button class="category-filter" data-category="El Savador">El Savador</button>
+      <button class="category-filter" data-category="España">España</button>
+      <button class="category-filter" data-category="Haiti">Haiti</button>
+      <button class="category-filter" data-category="Honduras">Honduras</button>
+      <button class="category-filter" data-category="India">India</button>
+      <button class="category-filter" data-category="Italy">Italy</button>
+      <button class="category-filter" data-category="Korea">Korea</button>
+      <button class="category-filter" data-category="Mexico">México</button>
+      <button class="category-filter" data-category="Panama">Panama</button>
+      <button class="category-filter" data-category="Peru">Peru</button>
+      <button class="category-filter" data-category="Puerto Rico">Puerto Rico</button>
+      <button class="category-filter" data-category="Rep Dom">Republica Dominicana</button>
+      <button class="category-filter" data-category="Saudy Arabia">Saudy Arabia</button>
+      <button class="category-filter" data-category="United Kingdom">United Kingdom</button>
+      <button class="category-filter" data-category="Locales">Locales</button>
+      <button class="category-filter" data-category="Cinema">Cinema</button>
+      <button class="category-filter" data-category="Cultura-Documental">Cultura-Documental</button>
+    </div>
+
+    <!-- GRID DE CANALES -->
+    <div class="channels-grid" id="channels-grid">
+      <!-- Los canales se insertarán aquí dinámicamente -->
+    </div>
+  </main>
+
+  <!-- Dependencias -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script src="https://cdn.plyr.io/3.7.8/plyr.js"></script>
+  
+  <!-- JavaScript personalizado -->
+  <script src="app.js"></script>
+</body>
+</html>
